@@ -654,6 +654,7 @@ footer {
 }
 
 
+
 /* Map Disclaimer */
 
 .map-disclaimer {
@@ -662,4 +663,275 @@ footer {
     line-height: 1.6;
     margin-bottom: 20px;
     font-style: italic;
+}
+
+
+/* IPA Guide */
+
+.ipa-instructions {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+#ipa-page .info-card p + p {
+    margin-top: 12px;
+}
+
+
+/* IPA Category Buttons */
+
+#ipa-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.ipa-category {
+    background-color: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.ipa-category:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.ipa-category.active {
+    background-color: var(--accent);
+    color: var(--background);
+    border-color: var(--accent);
+}
+
+
+/* IPA Symbol Chart */
+
+#ipa-chart {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.ipa-symbol {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-height: 90px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s,
+                background-color 0.2s;
+}
+
+.ipa-symbol:hover {
+    border-color: var(--accent);
+}
+
+.ipa-symbol.selected {
+    border-color: var(--accent);
+    background-color: #353027;
+}
+
+.symbol-character {
+    color: var(--accent);
+    font-size: 28px;
+    font-family: Arial, sans-serif;
+}
+
+.symbol-example {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* Selected Symbol Information */
+
+#ipa-details {
+    border-color: var(--accent);
+}
+
+#selected-symbol {
+    color: var(--accent);
+    font-size: 42px;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+}
+
+#selected-classification {
+    color: var(--text);
+    font-size: 16px;
+}
+
+#selected-example {
+    color: var(--accent);
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+
+/* Quick IPA Help Button */
+
+.help-button {
+    background: transparent;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 12px;
+    padding: 5px;
+}
+
+.help-button:hover {
+    color: white;
+}
+
+
+
+/* Mobile IPA Guide */
+
+@media (max-width: 480px) {
+
+    #ipa-chart {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .ipa-category {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .ipa-symbol {
+        min-height: 80px;
+    }
+
+    .symbol-character {
+        font-size: 24px;
+    }
+
+    .symbol-example {
+        font-size: 10px;
+    }
+
+}
+
+
+/* Educational Awareness */
+
+#education-page .info-card p + p {
+    margin-top: 12px;
+}
+
+.education-heading {
+    color: var(--accent);
+    font-size: 23px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+
+/* Dialect Myth Questions */
+
+.myth-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.myth-button {
+    flex: 1;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.myth-button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.myth-button.correct {
+    background-color: var(--correct);
+    border-color: var(--correct);
+    color: white;
+}
+
+.myth-button.incorrect {
+    background-color: #a94442;
+    border-color: #a94442;
+    color: white;
+}
+
+.myth-button:disabled {
+    cursor: default;
+}
+
+.myth-feedback {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.myth-card .myth-correct {
+    color: #82c77d;
+}
+
+.myth-card .myth-incorrect {
+    color: #e58b89;
+}
+
+.myth-explanation {
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    margin-top: 12px;
+}
+
+
+
+/* Mobile Educational Awareness */
+
+@media (max-width: 480px) {
+
+    .education-heading {
+        font-size: 20px;
+    }
+
+    .myth-button {
+        padding: 10px;
+    }
+
+}
+
+
+/* Homophone Instructions */
+
+.homophone-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 10px;
 }

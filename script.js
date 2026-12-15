@@ -241,6 +241,8 @@ function handleKey(key) {
 
 document.addEventListener("keydown", event => {
 
+    if (event.defaultPrevented) return;
+
     if (gameOver ||
         document.getElementById("game-page").hidden) {
         return;
@@ -715,10 +717,296 @@ navButtons.forEach(button => {
 });
 
 
+
+// ========================================
+// Interactive IPA Reference Guide
+// ========================================
+
+const ipaChart = document.getElementById("ipa-chart");
+
+const ipaDetails = document.getElementById("ipa-details");
+
+const ipaCategories =
+    document.querySelectorAll(".ipa-category");
+
+
+// Display symbols from the selected category
+
+function displayIPA(category) {
+
+    ipaChart.innerHTML = "";
+
+    ipaDetails.hidden = true;
+
+    ipaDatabase[category].forEach(item => {
+
+        const symbolButton =
+            document.createElement("button");
+
+        symbolButton.classList.add("ipa-symbol");
+
+        const symbol =
+            document.createElement("span");
+
+        symbol.classList.add("symbol-character");
+
+        symbol.textContent = item.symbol;
+
+
+        const example =
+            document.createElement("span");
+
+        example.classList.add("symbol-example");
+
+        example.textContent = item.example;
+
+
+        symbolButton.appendChild(symbol);
+
+        symbolButton.appendChild(example);
+
+
+        symbolButton.addEventListener("click", () => {
+
+            document.querySelectorAll(".ipa-symbol")
+                .forEach(button => {
+
+                    button.classList.remove("selected");
+
+                });
+
+            symbolButton.classList.add("selected");
+
+            showIPADetails(item);
+
+        });
+
+        ipaChart.appendChild(symbolButton);
+
+    });
+
+}
+
+
+// Display information about a selected symbol
+
+function showIPADetails(item) {
+
+    ipaDetails.hidden = false;
+
+    document.getElementById("selected-symbol")
+        .textContent = item.symbol;
+
+    document.getElementById("selected-classification")
+        .textContent = item.classification;
+
+    document.getElementById("selected-example")
+        .textContent = `Example: ${item.example}`;
+
+    document.getElementById("selected-description")
+        .textContent = item.description;
+
+    ipaDetails.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+
+// Switch between IPA categories
+
+ipaCategories.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        ipaCategories.forEach(category => {
+
+            category.classList.remove("active");
+
+        });
+
+        button.classList.add("active");
+
+        displayIPA(button.dataset.category);
+
+    });
+
+});
+
+
+// Quick access to the IPA Guide
+
+document.getElementById("quick-ipa-guide")
+    .addEventListener("click", () => {
+
+        document.querySelector(
+            '[data-page="ipa-page"]'
+        ).click();
+
+    });
+
+
+// Return to the current puzzle
+
+document.getElementById("return-to-game")
+    .addEventListener("click", () => {
+
+        document.querySelector(
+            '[data-page="game-page"]'
+        ).click();
+
+    });
+
+
+
+// ========================================
+// Educational Awareness
+// ========================================
+
+const mythButtons =
+    document.querySelectorAll(".myth-button");
+
+
+// Evaluate answers to dialect myths
+
+mythButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const card = button.closest(".myth-card");
+
+        const feedback =
+            card.querySelector(".myth-feedback");
+
+        const explanation =
+            card.querySelector(".myth-explanation");
+
+        const options =
+            card.querySelectorAll(".myth-button");
+
+        const isCorrect =
+            button.dataset.correct === "true";
+
+
+        // Display feedback
+
+        feedback.hidden = false;
+        explanation.hidden = false;
+
+        if (isCorrect) {
+
+            feedback.textContent = "Correct!";
+            feedback.classList.add("myth-correct");
+
+            button.classList.add("correct");
+
+        } else {
+
+            feedback.textContent = "Not quite!";
+            feedback.classList.add("myth-incorrect");
+
+            button.classList.add("incorrect");
+
+        }
+
+
+        // Reveal the correct answer
+
+        options.forEach(option => {
+
+            if (option.dataset.correct === "true") {
+
+                option.classList.add("correct");
+
+            }
+
+            option.disabled = true;
+
+        });
+
+    });
+
+});
+
+
+// Return to the current puzzle
+
+document.getElementById("education-return")
+    .addEventListener("click", () => {
+
+        document.querySelector(
+            '[data-page="game-page"]'
+        ).click();
+
+    });
+
+
+
+// ========================================
+// Keyboard Stage Navigation
+// ========================================
+
+document.addEventListener("keydown", event => {
+
+    if (event.key !== "Enter" || event.repeat) return;
+
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+    if (document.getElementById("game-page").hidden) return;
+
+    if (event.target.closest(
+        "button, input, textarea, select, a, .leaflet-container"
+    )) return;
+
+
+    // Advance from the completed word puzzle
+
+    if (!wordStage.hidden &&
+        gameOver &&
+        !nextButton.hidden) {
+
+        event.preventDefault();
+
+        nextButton.click();
+
+        return;
+    }
+
+
+    // Submit the geographical guess
+
+    if (!geographyStage.hidden &&
+        playerLocation &&
+        !locationSubmitted) {
+
+        event.preventDefault();
+
+        submitLocation.click();
+
+        return;
+    }
+
+
+    // Advance to the dialect reveal
+
+    if (!geographyStage.hidden &&
+        locationSubmitted &&
+        !nextReveal.hidden) {
+
+        event.preventDefault();
+
+        nextReveal.click();
+
+    }
+
+}, true);
+
+
 // ========================================
 // Start the Game
 // ========================================
 
 createBoard();
 createKeyboard();
-
+displayIPA("consonants");

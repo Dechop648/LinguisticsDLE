@@ -10,7 +10,7 @@ const wordBank = [
 
     {
         word: "TIME",
-        ipa: "[taːm]",
+        ipa: "[tɑːm]",
 
         region: "Southern United States",
         dialect: "Southern American English",
@@ -23,17 +23,19 @@ const wordBank = [
 
         description:
             "In some Southern dialects, the diphthong /aɪ/ " +
-            "can become a single vowel sound. This means " +
-            "that words like time and ride may be pronounced " +
-            "without the usual glide between vowel sounds.",
+            "can become a single vowel sound. Words like " +
+            "time and ride may be pronounced without the " +
+            "usual glide between vowel sounds. This is " +
+            "one characteristic of the Southern Vowel Shift.",
 
         source:
-            "Jacewicz et al. (2011). Vowel change across " +
-            "three age groups of speakers in three regional " +
-            "varieties of American English.",
+            "Jacewicz, Fox, and Salmons (2011). Vowel change " +
+            "across three age groups of speakers in three " +
+            "regional varieties of American English. " +
+            "Journal of Phonetics, 39(4), 683–693. See p. 684.",
 
         sourceUrl:
-            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224016/"
+            "https://doi.org/10.1016/j.wocn.2011.07.003"
     },
 
 
@@ -41,7 +43,7 @@ const wordBank = [
 
     {
         word: "PARK",
-        ipa: "[pɑːk]",
+        ipa: "[paːk]",
 
         region: "Eastern New England",
         dialect: "Traditional Eastern New England English",
@@ -55,18 +57,20 @@ const wordBank = [
         description:
             "Some speakers in Eastern New England do not " +
             "pronounce the /r/ sound after a vowel when " +
-            "another vowel does not follow it. This is " +
-            "known as non-rhoticity. It is traditionally " +
-            "associated with Boston speech, although not " +
-            "everyone in Boston speaks this way.",
+            "it is followed by a consonant or a pause. " +
+            "This is known as non-rhoticity and is traditionally " +
+            "associated with Boston speech. Research also " +
+            "shows that this feature is becoming less common " +
+            "among younger speakers in parts of New England.",
 
         source:
-            "Clopper and Pisoni (2004). Some acoustic cues " +
-            "for the perceptual categorization of American " +
-            "English regional dialects.",
+            "Stanford, Severance, and Baclawski (2014). " +
+            "Multiple vectors of unidirectional dialect " +
+            "change in eastern New England. " +
+            "Language Variation and Change.",
 
         sourceUrl:
-            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3065110/"
+            "https://www.cambridge.org/core/journals/language-variation-and-change/article/abs/multiple-vectors-of-unidirectional-dialect-change-in-eastern-new-england/FAA3DF289DF432541334E7CA44FB2116"
     },
 
 
@@ -87,19 +91,21 @@ const wordBank = [
 
         description:
             "The Northern Cities Shift involves changes " +
-            "to several vowel sounds. One characteristic " +
-            "is the raising of /æ/, the vowel in cat. " +
-            "For some speakers, this vowel can also develop " +
-            "a noticeable glide. The shift has historically " +
-            "been associated with cities around the Great Lakes.",
+            "to several vowel sounds. One traditional " +
+            "characteristic is the raising and fronting " +
+            "of /æ/, the vowel in cat. This vowel can also " +
+            "develop a noticeable glide, represented here " +
+            "as [ɛə]. The shift has historically been " +
+            "associated with cities around the Great Lakes.",
 
         source:
-            "Jacewicz et al. (2011). Vowel change across " +
-            "three age groups of speakers in three regional " +
-            "varieties of American English.",
+            "Jacewicz, Fox, and Salmons (2011). Vowel change " +
+            "across three age groups of speakers in three " +
+            "regional varieties of American English. " +
+            "Journal of Phonetics, 39(4), 683–693. See p. 684.",
 
         sourceUrl:
-            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224016/"
+            "https://doi.org/10.1016/j.wocn.2011.07.003"
     },
 
 
@@ -110,7 +116,7 @@ const wordBank = [
         ipa: "[kɑt]",
         alternatives: ["COT"],
 
-        region: "Western United States",
+        region: "Western United States and other regions",
         dialect: "Western American English",
 
         latitude: 40.5,
@@ -123,61 +129,67 @@ const wordBank = [
             "The cot-caught merger occurs when the vowels " +
             "/ɑ/ and /ɔ/ are no longer distinguished. " +
             "Speakers with this merger may pronounce cot " +
-            "and caught identically. This feature is common " +
-            "in the Western United States but is also found " +
-            "in other regions.",
+            "and caught identically. This feature is found " +
+            "in the Western United States, but research " +
+            "also documents it in New England and the Midland. " +
+            "The highlighted region is only one example.",
 
         source:
-            "Clopper and Pisoni (2004). Some acoustic cues " +
-            "for the perceptual categorization of American " +
-            "English regional dialects.",
+            "Clopper, Pisoni, and de Jong (2005). Acoustic " +
+            "characteristics of the vowel systems of six " +
+            "regional varieties of American English. " +
+            "Journal of the Acoustical Society of America, " +
+            "118(3), 1661–1676.",
 
         sourceUrl:
-            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3065110/"
+            "https://doi.org/10.1121/1.2000774"
     },
 
 
-    // Puzzle 5 — Western United States
+    // Puzzle 5 — Southern United States
 
     {
         word: "GOOSE",
-        ipa: "[gʉs]",
+        ipa: "[ɡʉs]",
 
-        region: "Western United States",
-        dialect: "Western American English",
+        region: "Southern United States and other regions",
+        dialect: "Southern American English",
 
-        latitude: 37.0,
-        longitude: -119.5,
-        radius: 700000,
+        latitude: 34.0,
+        longitude: -85.0,
+        radius: 650000,
 
         feature: "/u/ Fronting",
 
         description:
             "The vowel /u/, as in goose, is traditionally " +
-            "classified as a high back vowel. Some American " +
-            "English speakers produce this vowel closer " +
-            "to the center or front of the mouth. This " +
-            "feature occurs in Western English and several " +
-            "other American dialects.",
+            "classified as a high back vowel. Some speakers " +
+            "produce this vowel closer to the center or " +
+            "front of the mouth. Research documents back " +
+            "vowel fronting among Southern American English " +
+            "speakers. This feature also occurs in other " +
+            "varieties of English.",
 
         source:
-            "Clopper and Pisoni (2006). The Nationwide " +
-            "Speech Project: A new corpus of American " +
-            "English dialects.",
+            "Clopper, Pisoni, and de Jong (2005). Acoustic " +
+            "characteristics of the vowel systems of six " +
+            "regional varieties of American English. " +
+            "Journal of the Acoustical Society of America, " +
+            "118(3), 1661–1676.",
 
         sourceUrl:
-            "https://doi.org/10.1016/j.specom.2005.09.010"
+            "https://doi.org/10.1121/1.2000774"
     },
 
 
-    // Puzzle 6 — Mid-Atlantic
+    // Puzzle 6 — New York City
 
     {
         word: "THOUGHT",
         ipa: "[θoət]",
 
-        region: "Mid-Atlantic — New York City Area",
-        dialect: "Traditional Mid-Atlantic English",
+        region: "New York City Area",
+        dialect: "Traditional New York City English",
 
         latitude: 40.7,
         longitude: -74.0,
@@ -186,19 +198,21 @@ const wordBank = [
         feature: "THOUGHT Vowel Raising",
 
         description:
-            "Some traditional Mid-Atlantic dialects have " +
-            "a raised pronunciation of the THOUGHT vowel. " +
-            "This helps maintain a distinction between " +
-            "words such as cot and caught. The pronunciation " +
-            "varies among speakers and across generations.",
+            "Traditional New York City English is known " +
+            "for a raised pronunciation of the THOUGHT " +
+            "vowel, sometimes accompanied by a glide. " +
+            "Research by Kara Becker found that this " +
+            "pronunciation is becoming less common among " +
+            "younger speakers in the Lower East Side. " +
+            "This demonstrates how dialects change over time.",
 
         source:
-            "Clopper and Pisoni (2006). The Nationwide " +
-            "Speech Project: A new corpus of American " +
-            "English dialects.",
+            "Becker (2014). The social motivations of " +
+            "reversal: Raised BOUGHT in New York City English. " +
+            "Language in Society, 43(4), 395–420.",
 
         sourceUrl:
-            "https://doi.org/10.1016/j.specom.2005.09.010"
+            "https://doi.org/10.1017/S0047404514000372"
     }
 
 ];
