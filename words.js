@@ -35,7 +35,7 @@ const wordBank = [
             "Journal of Phonetics, 39(4), 683–693. See p. 684.",
 
         sourceUrl:
-            "https://doi.org/10.1016/j.wocn.2011.07.003"
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224016/"
     },
 
 
@@ -67,7 +67,7 @@ const wordBank = [
             "Stanford, Severance, and Baclawski (2014). " +
             "Multiple vectors of unidirectional dialect " +
             "change in eastern New England. " +
-            "Language Variation and Change.",
+            "Language Variation and Change, 26(1), 103–140.",
 
         sourceUrl:
             "https://www.cambridge.org/core/journals/language-variation-and-change/article/abs/multiple-vectors-of-unidirectional-dialect-change-in-eastern-new-england/FAA3DF289DF432541334E7CA44FB2116"
@@ -105,7 +105,7 @@ const wordBank = [
             "Journal of Phonetics, 39(4), 683–693. See p. 684.",
 
         sourceUrl:
-            "https://doi.org/10.1016/j.wocn.2011.07.003"
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3224016/"
     },
 
 
@@ -142,7 +142,7 @@ const wordBank = [
             "118(3), 1661–1676.",
 
         sourceUrl:
-            "https://doi.org/10.1121/1.2000774"
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3432912/"
     },
 
 
@@ -178,7 +178,7 @@ const wordBank = [
             "118(3), 1661–1676.",
 
         sourceUrl:
-            "https://doi.org/10.1121/1.2000774"
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC3432912/"
     },
 
 
@@ -212,7 +212,7 @@ const wordBank = [
             "Language in Society, 43(4), 395–420.",
 
         sourceUrl:
-            "https://doi.org/10.1017/S0047404514000372"
+            "https://www.reed.edu/linguistics/becker/Becker_2014_BOUGHT.pdf"
     }
 
 ];
