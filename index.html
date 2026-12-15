@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinguisticsDLE - Daily IPA Challenge</title>
+    
+    
+<!-- Leaflet Map Stylesheet -->
+<link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <h1>Linguistics<span>DLE</span></h1>
+        <p>One word. A world of pronunciations.</p>
+    </header>
+
+
+    <!-- Website Navigation -->
+    <nav id="navigation">
+
+        <button class="nav-button active" data-page="game-page">
+            Daily Puzzle
+        </button>
+
+        <button class="nav-button" data-page="education-page">
+            Educational Awareness
+        </button>
+
+        <button class="nav-button" data-page="ipa-page">
+            IPA Guide
+        </button>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Game Page -->
+        
+<div id="game-page" class="page">
+
+    <!-- Practice Mode -->
+    <div id="practice-controls">
+
+        <label for="puzzle-select">Game Mode:</label>
+
+        <select id="puzzle-select">
+
+            <option value="daily">Daily Puzzle</option>
+            <option value="0">Practice Puzzle 1</option>
+            <option value="1">Practice Puzzle 2</option>
+            <option value="2">Practice Puzzle 3</option>
+            <option value="3">Practice Puzzle 4</option>
+            <option value="4">Practice Puzzle 5</option>
+            <option value="5">Practice Puzzle 6</option>
+
+        </select>
+
+    </div>
+
+
+            <!-- Game Progress -->
+            <div id="stage-progress">
+
+                <span class="stage active" id="stage-1">1</span>
+                <span class="stage-line"></span>
+
+                <span class="stage" id="stage-2">2</span>
+                <span class="stage-line"></span>
+
+                <span class="stage" id="stage-3">3</span>
+
+            </div>
+
+            <p id="stage-label">
+                STEP 1 OF 3 — DECIPHER THE IPA
+            </p>
+
+
+            
+<div id="word-stage">
+
+    <!-- Daily Challenge -->
+    <section id="challenge">
+
+
+                <p id="puzzle-number">DAILY PUZZLE #001</p>
+
+                <h2 id="ipa">/ˈbʌtəflaɪ/</h2>
+
+                <p>Can you decipher today's pronunciation?</p>
+
+            </section>
+
+
+            <!-- Guessing Board -->
+            <section id="game-board"></section>
+
+
+            <!-- Game Messages -->
+            <p id="message"></p>
+
+
+            <!-- On-Screen Keyboard -->
+            <section id="keyboard"></section>
+
+
+           
+<!-- Continue to Geographical Challenge -->
+<button id="next-stage" class="continue-button" hidden>
+
+    Next: Guess the Region &rarr;
+
+</button>
+
+</div>
+
+
+<!-- Stage 2: Geographical Challenge -->
+<section id="geography-stage" hidden>
+
+    <h2>Where Is This Pronunciation From?</h2>
+
+    <p class="stage-description">
+        Click somewhere on the map to guess where
+        this pronunciation might be found.
+    </p>
+
+    <p id="geography-word"></p>
+
+    <div id="guess-map"></div>
+
+    <p id="map-message">
+        Place a pin on the map to continue.
+    </p>
+
+    <button id="submit-location"
+        class="continue-button" disabled>
+
+        Submit Location
+
+    </button>
+
+    <button id="next-reveal"
+        class="continue-button" hidden>
+
+        Next: Dialect Reveal &rarr;
+
+    </button>
+
+</section>
+
+
+
+            
+<!-- Stage 3: Dialect Reveal -->
+<section id="dialect-reveal" hidden>
+
+    <h2>Pronunciation Revealed!</h2>
+
+    <p id="reveal-word"></p>
+
+    
+<h3 id="region"></h3>
+
+<div id="map"></div>
+
+<p class="map-disclaimer">
+    The highlighted area represents an approximate
+    region associated with this pronunciation.
+    Dialect features can occur outside these areas,
+    and not everyone within a region speaks the same way.
+</p>
+
+
+    <article class="info-card">
+
+        <h3>Dialect</h3>
+        <p id="dialect-name"></p>
+
+    </article>
+
+    <article class="info-card">
+
+        <h3>Linguistic Feature</h3>
+        <p id="linguistic-feature"></p>
+
+    </article>
+
+    <article class="info-card">
+
+        <h3>What Makes It Different?</h3>
+        <p id="dialect-description"></p>
+
+    </article>
+
+    <article class="info-card">
+
+        <h3>Research and Sources</h3>
+        <p id="dialect-source"></p>
+
+    </article>
+
+    <p class="completion-message">
+        You've completed today's LinguisticsDLE!
+    </p>
+
+    <button id="learn-more" class="continue-button">
+        Learn More About Dialects &rarr;
+    </button>
+
+</section>
+
+
+        </div>
+
+
+        <!-- Educational Awareness Page -->
+        <section id="education-page" class="page" hidden>
+
+            <h2>Educational Awareness</h2>
+
+            <p class="page-intro">
+                Exploring American English and the diversity
+                of language across our communities.
+            </p>
+
+            <article class="info-card">
+
+                <h3>About LinguisticsDLE</h3>
+
+                <p>
+                    LinguisticsDLE is an educational game
+                    designed to help players understand
+                    phonetics, regional dialects, and
+                    linguistic variation.
+                </p>
+
+            </article>
+
+            <article class="info-card">
+
+                <h3>Why Dialect Awareness Matters</h3>
+
+                <p>
+                    Not everyone speaks English the same way.
+                    Differences in pronunciation are a natural
+                    part of language and do not make one
+                    dialect better than another.
+                </p>
+
+            </article>
+
+            <article class="info-card">
+
+                <h3>Research and References</h3>
+
+                <p>Academic resources will be added here.</p>
+
+            </article>
+
+        </section>
+
+
+        <!-- IPA Reference Page -->
+        <section id="ipa-page" class="page" hidden>
+
+            <h2>IPA Reference Guide</h2>
+
+            <p class="page-intro">
+                Use this guide to help you understand the
+                sounds represented by IPA symbols.
+            </p>
+
+            <div id="ipa-chart"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Website Footer -->
+    <footer>
+
+        <p>Explore the world through language.</p>
+
+        <p>© 2026 LinguisticsDLE</p>
+
+    </footer>
+
+
+    
+<!-- JavaScript Files -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="words.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,665 @@
+
+/* ========================================
+   LINGUISTICSDLE
+   Main Stylesheet
+   ======================================== */
+
+
+/* Website Colors */
+
+:root {
+    --background: #141619;
+    --surface: #1d2025;
+    --border: #3c4149;
+    --text: #f5f5f5;
+    --muted: #a1a1aa;
+    --accent: #e4c78e;
+
+    --correct: #538d4e;
+    --present: #b59f3b;
+    --absent: #3a3a3c;
+}
+
+
+/* Website Styling */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* Website Header */
+
+header {
+    width: 100%;
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    font-size: clamp(28px, 6vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+header h1 span {
+    color: var(--accent);
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* Main Game Container */
+
+main {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px 15px;
+    text-align: center;
+    flex: 1;
+}
+
+
+/* Daily IPA Challenge */
+
+#challenge {
+    margin-bottom: 25px;
+}
+
+#puzzle-number {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+#ipa {
+    color: var(--accent);
+    font-size: clamp(32px, 8vw, 46px);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 600;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+#challenge p:last-child {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* Guessing Board */
+
+#game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.guess-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.tile {
+    width: 52px;
+    min-width: 0;
+    aspect-ratio: 1;
+    flex-shrink: 1;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(16px, 5vw, 26px);
+    font-weight: bold;
+    text-transform: uppercase;
+
+    transition: background-color 0.2s,
+                border-color 0.2s,
+                transform 0.1s;
+}
+
+.tile.filled {
+    border-color: var(--muted);
+}
+
+
+/* Guess Feedback Colors */
+
+.correct {
+    background-color: var(--correct);
+    border-color: var(--correct);
+    color: white;
+}
+
+.present {
+    background-color: var(--present);
+    border-color: var(--present);
+    color: white;
+}
+
+.absent {
+    background-color: var(--absent);
+    border-color: var(--absent);
+    color: white;
+}
+
+
+/* Game Messages */
+
+#message {
+    min-height: 22px;
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+
+/* On-Screen Keyboard */
+
+#keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px auto 25px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key {
+    background-color: var(--border);
+    color: var(--text);
+    border: none;
+    border-radius: 5px;
+    height: 52px;
+    flex: 1;
+    min-width: 0;
+    max-width: 44px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: filter 0.15s,
+                transform 0.1s;
+}
+
+.key:hover {
+    filter: brightness(1.25);
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+.key.wide {
+    flex: 1.5;
+    max-width: 65px;
+    font-size: 11px;
+}
+
+.key.correct {
+    background-color: var(--correct);
+}
+
+.key.present {
+    background-color: var(--present);
+}
+
+.key.absent {
+    background-color: var(--absent);
+}
+
+.key:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* Geographical Dialect Reveal */
+
+#dialect-reveal {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+#dialect-reveal h2 {
+    color: var(--accent);
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#region {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#map {
+    width: 100%;
+    height: 250px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+#dialect-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#linguistic-feature {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+#dialect-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* Website Footer */
+
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* Mobile Perchance */
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 15px 10px;
+    }
+
+    .tile {
+        width: 42px;
+    }
+
+    .guess-row {
+        gap: 4px;
+    }
+
+    .key {
+        height: 46px;
+        font-size: 13px;
+    }
+
+    .keyboard-row {
+        gap: 3px;
+    }
+
+    #dialect-reveal {
+        padding: 18px;
+    }
+
+    #map {
+        height: 200px;
+    }
+}
+
+/* Website Navigation */
+
+#navigation {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-button {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 16px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-button:hover {
+    color: var(--text);
+    background-color: var(--surface);
+}
+
+.nav-button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.nav-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+
+/* Educational Pages */
+
+.page[hidden] {
+    display: none;
+}
+
+.page > h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.page-intro {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.info-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.info-card h3 {
+    color: var(--accent);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* Mobile Navigation */
+
+@media (max-width: 480px) {
+    #navigation {
+        gap: 2px;
+    }
+
+    .nav-button {
+        font-size: 12px;
+        padding: 14px 8px;
+    }
+
+    .info-card {
+        padding: 16px;
+    }
+}
+
+
+/* Game Stage Progress */
+
+#stage-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 5px 0 12px;
+}
+
+.stage {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.stage.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+}
+
+.stage.completed {
+    background-color: var(--correct);
+    border-color: var(--correct);
+    color: white;
+}
+
+.stage-line {
+    width: 35px;
+    height: 2px;
+    background-color: var(--border);
+}
+
+#stage-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+
+/* Continue Button */
+
+.continue-button {
+    background-color: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    margin: 10px auto;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+
+.continue-button:hover {
+    filter: brightness(1.15);
+}
+
+.continue-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+
+/* Ensure Hidden Elements Stay Hidden */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* Geographical Challenge */
+
+#geography-stage {
+    text-align: center;
+}
+
+#geography-stage h2 {
+    color: var(--accent);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.stage-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#geography-word,
+#reveal-word {
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#guess-map,
+#map {
+    width: 100%;
+    height: 350px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 20px 0;
+    background-color: var(--surface);
+    z-index: 0;
+}
+
+#map-message {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.continue-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Dialect Reveal */
+
+#dialect-reveal h2 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+#dialect-reveal #region {
+    color: var(--text);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.completion-message {
+    color: var(--accent);
+    font-weight: bold;
+    margin: 25px 0 10px;
+}
+
+
+
+/* Mobile Map */
+
+@media (max-width: 480px) {
+
+    #guess-map,
+    #map {
+        height: 280px;
+    }
+
+    #geography-stage h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* Practice Mode */
+
+#practice-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#practice-controls label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#puzzle-select {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+/* Research Links */
+
+.research-link {
+    display: inline-block;
+    color: var(--accent);
+    margin-top: 10px;
+    text-decoration: underline;
+}
+
+.research-link:hover {
+    color: white;
+}
+
+
+/* Map Disclaimer */
+
+.map-disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-style: italic;
+}
